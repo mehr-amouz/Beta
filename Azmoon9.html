@@ -13,7 +13,7 @@
     font-family: Tahoma, sans-serif; 
     color: #fff; 
     overflow-x: hidden; 
-    /* پس‌زمینه گرادیانت متحرک و شیک (بدون عکس) */
+    /* پس‌زمینه گرادیانت متحرک */
     background: linear-gradient(-45deg, #0d1117, #1a2a33, #2c5f6e, #0d1117);
     background-size: 400% 400%;
     animation: gradientBG 15s ease infinite;
@@ -25,17 +25,13 @@
     100% { background-position: 0% 50%; }
   }
 
-  /* =========================================
-     هدر
-     ========================================= */
+  /* هدر */
   .header { position: fixed; top: 0; left: 0; width: 100%; padding: 20px 40px; display: flex; justify-content: space-between; align-items: center; z-index: 10; background: rgba(13, 17, 23, 0.8); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(255, 255, 255, 0.05); }
   .brand-logo { font-size: 1.8rem; font-weight: 900; color: #fff; text-shadow: 0 0 15px rgba(255, 255, 255, 0.6); }
   .back-btn { padding: 10px 25px; font-size: 1rem; font-weight: bold; color: #fff; background: rgba(255, 255, 255, 0.1); border: 2px solid rgba(255, 255, 255, 0.3); border-radius: 50px; cursor: pointer; text-decoration: none; transition: all 0.3s ease; display: flex; align-items: center; gap: 8px; }
   .back-btn:hover { background: rgba(255, 255, 255, 0.25); transform: translateX(5px); }
 
-  /* =========================================
-     محتوای اصلی
-     ========================================= */
+  /* محتوای اصلی */
   .main-container { max-width: 900px; margin: 0 auto; padding: 120px 20px 60px 20px; display: flex; flex-direction: column; gap: 40px; position: relative; z-index: 1; }
   .page-title { text-align: center; font-size: 3rem; font-weight: 900; background: linear-gradient(to left, #fff, #4a8b9e); -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-shadow: 0 0 20px rgba(74, 139, 158, 0.3); margin-bottom: 10px; }
 
@@ -49,7 +45,7 @@
   /* باکس توضیحات */
   .info-alert { background: rgba(255, 193, 7, 0.1); border-right: 5px solid #ffc107; padding: 15px 20px; border-radius: 10px; font-size: 1rem; line-height: 1.6; color: #ffd54f; margin: 20px 0; }
 
-  /* جدول آزمون‌ها */
+  /* جدول */
   .table-responsive { overflow-x: auto; }
   table { width: 100%; border-collapse: collapse; margin-top: 15px; background: rgba(255, 255, 255, 0.02); border-radius: 15px; overflow: hidden; }
   th, td { padding: 15px; text-align: right; border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
@@ -92,7 +88,6 @@
   <div class="main-container">
     <h1 class="page-title">آزمون‌های پایه نهم</h1>
 
-    <!-- بخش بودجه‌بندی -->
     <div class="section-box">
       <h2>بودجه‌بندی</h2>
       <div class="budget-img-container" onclick="openLightbox()">
@@ -101,7 +96,6 @@
       <p style="text-align: center; margin-top: 15px; font-size: 0.9rem; color: rgba(255,255,255,0.5);">برای بزرگ‌نمایی روی عکس کلیک کنید</p>
     </div>
 
-    <!-- بخش جدول آزمون‌ها -->
     <div class="section-box">
       <h2>آزمون‌های داخلی</h2>
       <div style="margin-bottom: 20px; color: rgba(255,255,255,0.8); font-weight: bold;">درس زیست و زمین</div>
@@ -122,6 +116,10 @@
             <tr><td>۱۴۰۱ پیش آزمون تشریحی</td><td><a href="https://uploadkon.ir/uploads/285b28_2601401.pdf" target="_blank" class="download-btn">دانلود PDF</a></td></tr>
             <tr><td>۱۴۰۲ پیش آزمون تشریحی</td><td><a href="https://uploadkon.ir/uploads/23f828_2601402.pdf" target="_blank" class="download-btn">دانلود PDF</a></td></tr>
             <tr><td>۱۴۰۲ آزمون تشریحی</td><td><a href="https://uploadkon.ir/uploads/a7c628_261402.pdf" target="_blank" class="download-btn">دانلود PDF</a></td></tr>
+            
+            <!-- 👇 دو مورد جدید ۱۴۰۳ اضافه شد 👇 -->
+            <tr><td>۱۴۰۳ پیش آزمون تشریحی</td><td><a href="https://uploadkon.ir/uploads/3db031_2601403.pdf" target="_blank" class="download-btn">دانلود PDF</a></td></tr>
+            <tr><td>۱۴۰۳ آزمون تشریحی</td><td><a href="https://uploadkon.ir/uploads/e27f31_261403.pdf" target="_blank" class="download-btn">دانلود PDF</a></td></tr>
           </tbody>
         </table>
       </div>
@@ -130,23 +128,20 @@
         <b>توجه:</b> این ۵ نوع آزمون مربوط به سال ۱۴۰۰ می‌باشد و به علت آنلاین بودن آزمون‌ها به دلیل کرونا، ۵ نوع سوال برای جلوگیری از تقلب طراحی شده بود.
       </div>
 
-      <div class="status-text">🚧 در حال بروزرسانی هستیم و به زودی آزمون‌های سال‌های ۱۴۰۳ تا ۱۴۰۵ قرار خواهد گرفت.</div>
+      <div class="status-text">🚧 در حال بروزرسانی هستیم و به زودی آزمون‌های سال‌های ۱۴۰۴ تا ۱۴۰۵ قرار خواهد گرفت.</div>
     </div>
 
-    <!-- بخش سایر دروس -->
     <div class="section-box">
       <h2>سایر دروس (حسابان، هندسه، فیزیک، شیمی، عربی و...)</h2>
       <div class="status-text">⏳ در حال بروزرسانی و بارگذاری هستیم...</div>
     </div>
 
-    <!-- پشتیبانی -->
     <div class="support-section">
       <p>در صورت بروز هرگونه مشکل، در پیام‌رسان <b>بله</b> به ادمین پیام دهید:</p>
       <a href="https://ble.ir/Aryon_admin" target="_blank" class="ble-btn">ارتباط با ادمین در بله</a>
     </div>
   </div>
 
-  <!-- لایت‌باکس -->
   <div class="lightbox" id="imageLightbox" onclick="closeLightbox()">
     <span class="lightbox-close">&times;</span>
     <img src="https://uploadkon.ir/uploads/41aa28_267606805455957466882-277768670446898-page001.jpg" alt="بودجه بندی بزرگ">
