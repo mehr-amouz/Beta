@@ -13,7 +13,6 @@
     font-family: Tahoma, sans-serif; 
     color: #fff; 
     overflow-x: hidden; 
-    /* پس‌زمینه گرادیانت متحرک */
     background: linear-gradient(-45deg, #0d1117, #1a2a33, #2c5f6e, #0d1117);
     background-size: 400% 400%;
     animation: gradientBG 15s ease infinite;
@@ -25,14 +24,13 @@
     100% { background-position: 0% 50%; }
   }
 
-  /* هدر */
   .header { position: fixed; top: 0; left: 0; width: 100%; padding: 20px 40px; display: flex; justify-content: space-between; align-items: center; z-index: 10; background: rgba(13, 17, 23, 0.8); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(255, 255, 255, 0.05); }
   .brand-logo { font-size: 1.8rem; font-weight: 900; color: #fff; text-shadow: 0 0 15px rgba(255, 255, 255, 0.6); }
   .back-btn { padding: 10px 25px; font-size: 1rem; font-weight: bold; color: #fff; background: rgba(255, 255, 255, 0.1); border: 2px solid rgba(255, 255, 255, 0.3); border-radius: 50px; cursor: pointer; text-decoration: none; transition: all 0.3s ease; display: flex; align-items: center; gap: 8px; }
   .back-btn:hover { background: rgba(255, 255, 255, 0.25); transform: translateX(5px); }
 
-  /* محتوای اصلی */
-  .main-container { max-width: 900px; margin: 0 auto; padding: 120px 20px 60px 20px; display: flex; flex-direction: column; gap: 40px; position: relative; z-index: 1; }
+  /* 🔽 فول اسکرین: پهنای بیشتر 🔽 */
+  .main-container { width: 100%; max-width: 1400px; margin: 0 auto; padding: 120px 30px 60px 30px; display: flex; flex-direction: column; gap: 30px; position: relative; z-index: 1; }
   .page-title { text-align: center; font-size: 3rem; font-weight: 900; background: linear-gradient(to left, #fff, #4a8b9e); -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-shadow: 0 0 20px rgba(74, 139, 158, 0.3); margin-bottom: 10px; }
 
   .section-box { background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 20px; padding: 30px; backdrop-filter: blur(10px); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3); }
@@ -42,40 +40,102 @@
   .budget-img-container:hover { transform: scale(1.02); }
   .budget-img-container img { width: 100%; height: auto; display: block; }
 
-  /* باکس توضیحات */
-  .info-alert { background: rgba(255, 193, 7, 0.1); border-right: 5px solid #ffc107; padding: 15px 20px; border-radius: 10px; font-size: 1rem; line-height: 1.6; color: #ffd54f; margin: 20px 0; }
+  .info-alert { background: rgba(255, 193, 7, 0.1); border-right: 5px solid #ffc107; padding: 15px 20px; border-radius: 10px; font-size: 0.95rem; line-height: 1.6; color: #ffd54f; margin-top: 15px; }
 
-  /* جدول */
-  .table-responsive { overflow-x: auto; }
-  table { width: 100%; border-collapse: collapse; margin-top: 15px; background: rgba(255, 255, 255, 0.02); border-radius: 15px; overflow: hidden; }
-  th, td { padding: 15px; text-align: right; border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
-  th { background: rgba(74, 139, 158, 0.3); color: #fff; font-weight: bold; font-size: 1.1rem; }
-  td { font-size: 1rem; color: rgba(255, 255, 255, 0.85); }
+  .tabs { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }
+  .tab-btn { padding: 10px 18px; font-family: inherit; font-size: 0.95rem; font-weight: bold; color: rgba(255,255,255,0.7); background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.15); border-radius: 50px; cursor: pointer; transition: all 0.3s ease; white-space: nowrap; }
+  .tab-btn:hover { background: rgba(74, 139, 158, 0.2); color: #fff; }
+  .tab-btn.active { background: linear-gradient(135deg, #4a8b9e, #2c5f6e); color: #fff; border-color: rgba(255,255,255,0.4); box-shadow: 0 5px 15px rgba(74,139,158,0.4); }
+
+  .tab-content { display: none; animation: fadeIn 0.3s ease; }
+  .tab-content.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+
+  .filters { display: flex; flex-direction: column; gap: 12px; background: rgba(0,0,0,0.2); border: 1px solid rgba(255,255,255,0.08); border-radius: 15px; padding: 15px 18px; margin-bottom: 18px; }
+  .filter-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .filter-label { font-size: 0.85rem; color: rgba(255,255,255,0.55); font-weight: bold; min-width: 70px; }
+  .filter-chip { padding: 6px 14px; font-family: inherit; font-size: 0.82rem; font-weight: bold; color: rgba(255,255,255,0.7); background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.12); border-radius: 50px; cursor: pointer; transition: all 0.25s ease; white-space: nowrap; }
+  .filter-chip:hover { background: rgba(74,139,158,0.2); color: #fff; }
+  .filter-chip.active { background: #4a8b9e; color: #fff; border-color: rgba(255,255,255,0.4); box-shadow: 0 3px 10px rgba(74,139,158,0.4); }
+  .filter-chip:disabled { opacity: 0.35; cursor: not-allowed; }
+  .filter-chip:disabled:hover { background: rgba(255,255,255,0.05); color: rgba(255,255,255,0.7); }
+
+  /* 🔽 جدول: بدون اسکرول افقی، تمام عرض 🔽 */
+  .table-responsive { width: 100%; overflow-x: hidden; }
+  table { width: 100%; table-layout: fixed; border-collapse: collapse; background: rgba(255, 255, 255, 0.02); border-radius: 15px; overflow: hidden; }
+  th, td { padding: 18px 15px; text-align: right; border-bottom: 1px solid rgba(255, 255, 255, 0.08); word-wrap: break-word; }
+  th { background: rgba(74, 139, 158, 0.3); color: #fff; font-weight: bold; font-size: 1.05rem; letter-spacing: 0.3px; }
+  td { font-size: 1rem; color: rgba(255, 255, 255, 0.9); line-height: 1.5; }
   tr:last-child td { border-bottom: none; }
   tr:hover td { background: rgba(255, 255, 255, 0.05); }
+  tr.hidden-row { display: none; }
 
-  .download-btn { display: inline-block; padding: 8px 20px; background: linear-gradient(135deg, #4a8b9e, #2c5f6e); color: #fff; text-decoration: none; border-radius: 20px; font-size: 0.9rem; font-weight: bold; transition: all 0.3s; border: 1px solid rgba(255, 255, 255, 0.2); white-space: nowrap; }
+  /* عرض ستون‌ها با درصد (توی فول اسکرین جا می‌شن) */
+  th:nth-child(1), td:nth-child(1) { width: 40%; }
+  th:nth-child(2), td:nth-child(2) { width: 18%; }
+  th:nth-child(3), td:nth-child(3) { width: 18%; }
+  th:nth-child(4), td:nth-child(4) { width: 24%; }
+
+  .type-badge { display: inline-block; padding: 5px 14px; border-radius: 20px; font-size: 0.85rem; font-weight: bold; white-space: nowrap; text-align: center; }
+  .type-badge.tashrihi { background: rgba(74,139,158,0.25); color: #8ed4e6; border: 1px solid rgba(74,139,158,0.5); }
+  .type-badge.testi { background: rgba(255,193,7,0.15); color: #ffd54f; border: 1px solid rgba(255,193,7,0.35); }
+  .type-badge.dakheli1 { background: rgba(76,175,80,0.18); color: #8ee092; border: 1px solid rgba(76,175,80,0.45); }
+  .type-badge.dakheli2 { background: rgba(156,39,176,0.18); color: #e1a6e8; border: 1px solid rgba(156,39,176,0.45); }
+  .type-badge.pish { background: rgba(158,158,158,0.18); color: #d0d0d0; border: 1px solid rgba(158,158,158,0.35); }
+
+  .download-btn { display: inline-block; padding: 8px 20px; background: linear-gradient(135deg, #4a8b9e, #2c5f6e); color: #fff; text-decoration: none; border-radius: 20px; font-size: 0.88rem; font-weight: bold; transition: all 0.3s; border: 1px solid rgba(255, 255, 255, 0.2); white-space: nowrap; }
   .download-btn:hover { background: linear-gradient(135deg, #5ca2b8, #3a7a8c); transform: translateY(-2px); box-shadow: 0 5px 15px rgba(74, 139, 158, 0.4); }
+  .download-btn.pending { background: rgba(255, 255, 255, 0.08); color: rgba(255, 255, 255, 0.4); border-color: rgba(255, 255, 255, 0.1); cursor: not-allowed; pointer-events: none; }
 
-  /* وضعیت */
-  .status-text { text-align: center; font-size: 1.1rem; color: rgba(255, 255, 255, 0.6); padding: 20px; background: rgba(0, 0, 0, 0.2); border-radius: 15px; border: 1px dashed rgba(255, 255, 255, 0.2); margin-top: 20px; }
+  .empty-state { text-align: center; padding: 25px; color: rgba(255,255,255,0.45); font-size: 0.95rem; display: none; }
+  .empty-state.show { display: block; }
 
-  /* پشتیبانی */
-  .support-section { text-align: center; background: rgba(74, 139, 158, 0.1); border: 1px solid rgba(74, 139, 158, 0.3); border-radius: 20px; padding: 30px; margin-top: 20px; }
-  .support-section p { font-size: 1.1rem; margin-bottom: 15px; color: rgba(255, 255, 255, 0.8); }
-  .ble-btn { display: inline-block; padding: 12px 30px; background: #4a8b9e; color: #fff; text-decoration: none; border-radius: 50px; font-weight: bold; font-size: 1.1rem; transition: all 0.3s; box-shadow: 0 5px 15px rgba(74, 139, 158, 0.4); }
+  .status-text { text-align: center; font-size: 0.95rem; color: rgba(255, 255, 255, 0.5); padding: 15px; background: rgba(0, 0, 0, 0.2); border-radius: 12px; border: 1px dashed rgba(255, 255, 255, 0.15); margin-top: 15px; }
+
+  .support-section { text-align: center; background: rgba(74, 139, 158, 0.1); border: 1px solid rgba(74, 139, 158, 0.3); border-radius: 20px; padding: 30px; }
+  .support-section p { font-size: 1.05rem; margin-bottom: 15px; color: rgba(255, 255, 255, 0.8); }
+  .ble-btn { display: inline-block; padding: 12px 30px; background: #4a8b9e; color: #fff; text-decoration: none; border-radius: 50px; font-weight: bold; font-size: 1.05rem; transition: all 0.3s; box-shadow: 0 5px 15px rgba(74, 139, 158, 0.4); }
   .ble-btn:hover { background: #5ca2b8; transform: scale(1.05); }
 
-  /* لایت‌باکس */
   .lightbox { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.9); z-index: 1000; display: none; justify-content: center; align-items: center; opacity: 0; transition: opacity 0.3s; }
   .lightbox.active { display: flex; opacity: 1; }
   .lightbox img { max-width: 95%; max-height: 95%; border-radius: 10px; box-shadow: 0 0 50px rgba(0, 0, 0, 0.8); }
   .lightbox-close { position: absolute; top: 20px; right: 30px; font-size: 3rem; color: #fff; cursor: pointer; transition: color 0.3s; }
   .lightbox-close:hover { color: #ff4b2b; }
 
-  /* ریسپانسیو */
-  @media (max-width: 768px) { .header { padding: 15px 20px; } .brand-logo { font-size: 1.4rem; } .back-btn { font-size: 0.9rem; padding: 8px 15px; } .main-container { padding-top: 90px; gap: 30px; } .page-title { font-size: 2.2rem; } .section-box { padding: 20px; } .section-box h2 { font-size: 1.5rem; } th, td { padding: 12px 8px; font-size: 0.9rem; } .download-btn { padding: 6px 12px; font-size: 0.8rem; } }
-  @media (max-width: 480px) { .page-title { font-size: 1.8rem; } th { font-size: 0.9rem; } td { font-size: 0.85rem; } .download-btn { display: block; text-align: center; margin-top: 5px; } }
+  /* 🔽 ریسپانسیو 🔽 */
+  @media (max-width: 992px) {
+    .main-container { padding: 110px 20px 50px 20px; }
+    th, td { padding: 16px 10px; font-size: 0.92rem; }
+  }
+  @media (max-width: 768px) { 
+    .header { padding: 15px 20px; } 
+    .brand-logo { font-size: 1.4rem; } 
+    .back-btn { font-size: 0.9rem; padding: 8px 15px; } 
+    .main-container { padding: 90px 15px 50px 15px; gap: 25px; } 
+    .page-title { font-size: 2.2rem; } 
+    .section-box { padding: 20px; } 
+    .section-box h2 { font-size: 1.5rem; } 
+    th, td { padding: 14px 8px; font-size: 0.85rem; }
+    .type-badge { padding: 4px 10px; font-size: 0.75rem; }
+    .download-btn { padding: 6px 12px; font-size: 0.8rem; }
+    .tab-btn { padding: 8px 14px; font-size: 0.85rem; } 
+    .filter-label { min-width: 100%; margin-bottom: 2px; } 
+  }
+  @media (max-width: 480px) { 
+    .main-container { padding: 85px 10px 40px 10px; }
+    .page-title { font-size: 1.8rem; } 
+    .section-box { padding: 15px; }
+    .tab-btn { padding: 7px 11px; font-size: 0.78rem; } 
+    .download-btn { display: block; text-align: center; margin-top: 5px; padding: 5px 8px; font-size: 0.72rem; } 
+    .filter-chip { padding: 5px 10px; font-size: 0.72rem; } 
+    th, td { padding: 10px 5px; font-size: 0.75rem; }
+    .type-badge { padding: 3px 7px; font-size: 0.68rem; }
+    th:nth-child(1), td:nth-child(1) { width: 36%; }
+    th:nth-child(2), td:nth-child(2) { width: 20%; }
+    th:nth-child(3), td:nth-child(3) { width: 18%; }
+    th:nth-child(4), td:nth-child(4) { width: 26%; }
+  }
 </style>
 </head>
 <body>
@@ -88,6 +148,7 @@
   <div class="main-container">
     <h1 class="page-title">آزمون‌های پایه نهم</h1>
 
+    <!-- بودجه‌بندی -->
     <div class="section-box">
       <h2>بودجه‌بندی</h2>
       <div class="budget-img-container" onclick="openLightbox()">
@@ -96,46 +157,145 @@
       <p style="text-align: center; margin-top: 15px; font-size: 0.9rem; color: rgba(255,255,255,0.5);">برای بزرگ‌نمایی روی عکس کلیک کنید</p>
     </div>
 
+    <!-- آزمون‌ها -->
     <div class="section-box">
-      <h2>آزمون‌های داخلی</h2>
-      <div style="margin-bottom: 20px; color: rgba(255,255,255,0.8); font-weight: bold;">درس زیست و زمین</div>
+      <h2>آزمون‌ها</h2>
 
-      <div class="table-responsive">
-        <table>
-          <thead>
-            <tr><th>عنوان آزمون</th><th>دانلود فایل</th></tr>
-          </thead>
-          <tbody>
-            <tr><td>۱۴۰۰ پیش آزمون تشریحی</td><td><a href="https://uploadkon.ir/uploads/183828_2601400.pdf" target="_blank" class="download-btn">دانلود PDF</a></td></tr>
-            <tr><td>۱۴۰۰ آزمون تشریحی (۱)</td><td><a href="https://uploadkon.ir/uploads/711028_261400-1.pdf" target="_blank" class="download-btn">دانلود PDF</a></td></tr>
-            <tr><td>۱۴۰۰ آزمون تشریحی (۲)</td><td><a href="https://uploadkon.ir/uploads/a92628_261400-2.pdf" target="_blank" class="download-btn">دانلود PDF</a></td></tr>
-            <tr><td>۱۴۰۰ آزمون تشریحی (۳)</td><td><a href="https://uploadkon.ir/uploads/361728_261400-3.pdf" target="_blank" class="download-btn">دانلود PDF</a></td></tr>
-            <tr><td>۱۴۰۰ آزمون تشریحی (۴)</td><td><a href="https://uploadkon.ir/uploads/04cf28_261400-4.pdf" target="_blank" class="download-btn">دانلود PDF</a></td></tr>
-            <tr><td>۱۴۰۰ آزمون تشریحی (۵)</td><td><a href="https://uploadkon.ir/uploads/d2c128_261400-5.pdf" target="_blank" class="download-btn">دانلود PDF</a></td></tr>
-            <tr><td>۱۴۰۱ آزمون تشریحی</td><td><a href="https://uploadkon.ir/uploads/d76c28_261401.pdf" target="_blank" class="download-btn">دانلود PDF</a></td></tr>
-            <tr><td>۱۴۰۱ پیش آزمون تشریحی</td><td><a href="https://uploadkon.ir/uploads/285b28_2601401.pdf" target="_blank" class="download-btn">دانلود PDF</a></td></tr>
-            <tr><td>۱۴۰۲ پیش آزمون تشریحی</td><td><a href="https://uploadkon.ir/uploads/23f828_2601402.pdf" target="_blank" class="download-btn">دانلود PDF</a></td></tr>
-            <tr><td>۱۴۰۲ آزمون تشریحی</td><td><a href="https://uploadkon.ir/uploads/a7c628_261402.pdf" target="_blank" class="download-btn">دانلود PDF</a></td></tr>
-            
-            <!-- 👇 دو مورد جدید ۱۴۰۳ اضافه شد 👇 -->
-            <tr><td>۱۴۰۳ پیش آزمون تشریحی</td><td><a href="https://uploadkon.ir/uploads/3db031_2601403.pdf" target="_blank" class="download-btn">دانلود PDF</a></td></tr>
-            <tr><td>۱۴۰۳ آزمون تشریحی</td><td><a href="https://uploadkon.ir/uploads/e27f31_261403.pdf" target="_blank" class="download-btn">دانلود PDF</a></td></tr>
-          </tbody>
-        </table>
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="zist">🧬 زیست و زمین</button>
+        <button class="tab-btn" data-tab="arabi">📖 عربی</button>
+        <button class="tab-btn" data-tab="hendese">📐 هندسه</button>
+        <button class="tab-btn" data-tab="farsi">📜 فارسی</button>
+        <button class="tab-btn" data-tab="physchem">⚗️ فیزیک و شیمی</button>
+        <button class="tab-btn" data-tab="hesab">➗ حساب</button>
       </div>
 
-      <div class="info-alert">
-        <b>توجه:</b> این ۵ نوع آزمون مربوط به سال ۱۴۰۰ می‌باشد و به علت آنلاین بودن آزمون‌ها به دلیل کرونا، ۵ نوع سوال برای جلوگیری از تقلب طراحی شده بود.
+      <!-- زیست و زمین -->
+      <div class="tab-content active" id="tab-zist">
+        <div class="filters">
+          <div class="filter-row">
+            <span class="filter-label">نوع آزمون:</span>
+            <button class="filter-chip active" data-filter="type" data-value="all">همه</button>
+            <button class="filter-chip" data-filter="type" data-value="tashrihi">تشریحی</button>
+            <button class="filter-chip" data-filter="type" data-value="testi" disabled title="به زودی">تستی</button>
+          </div>
+          <div class="filter-row">
+            <span class="filter-label">نوبت:</span>
+            <button class="filter-chip active" data-filter="term" data-value="all">همه</button>
+            <button class="filter-chip" data-filter="term" data-value="dakheli1">داخلی ۱</button>
+            <button class="filter-chip" data-filter="term" data-value="dakheli2" disabled title="به زودی">داخلی ۲</button>
+          </div>
+          <div class="filter-row">
+            <span class="filter-label">سال:</span>
+            <button class="filter-chip active" data-filter="year" data-value="all">همه</button>
+            <button class="filter-chip" data-filter="year" data-value="1400">۱۴۰۰</button>
+            <button class="filter-chip" data-filter="year" data-value="1401">۱۴۰۱</button>
+            <button class="filter-chip" data-filter="year" data-value="1402">۱۴۰۲</button>
+            <button class="filter-chip" data-filter="year" data-value="1403">۱۴۰۳</button>
+          </div>
+        </div>
+
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr><th>عنوان آزمون</th><th>نوبت</th><th>نوع</th><th>دانلود فایل</th></tr>
+            </thead>
+            <tbody>
+              <!-- ۱۴۰۰ - داخلی ۱ (۵ نسخه) -->
+              <tr data-type="tashrihi" data-term="dakheli1" data-year="1400"><td>۱۴۰۰ - داخلی ۱ (نسخه ۱)</td><td><span class="type-badge dakheli1">داخلی ۱</span></td><td><span class="type-badge tashrihi">تشریحی</span></td><td><a href="https://uploadkon.ir/uploads/183828_2601400.pdf" target="_blank" class="download-btn">دانلود PDF</a></td></tr>
+              <tr data-type="tashrihi" data-term="dakheli1" data-year="1400"><td>۱۴۰۰ - داخلی ۱ (نسخه ۲)</td><td><span class="type-badge dakheli1">داخلی ۱</span></td><td><span class="type-badge tashrihi">تشریحی</span></td><td><a href="https://uploadkon.ir/uploads/711028_261400-1.pdf" target="_blank" class="download-btn">دانلود PDF</a></td></tr>
+              <tr data-type="tashrihi" data-term="dakheli1" data-year="1400"><td>۱۴۰۰ - داخلی ۱ (نسخه ۳)</td><td><span class="type-badge dakheli1">داخلی ۱</span></td><td><span class="type-badge tashrihi">تشریحی</span></td><td><a href="https://uploadkon.ir/uploads/a92628_261400-2.pdf" target="_blank" class="download-btn">دانلود PDF</a></td></tr>
+              <tr data-type="tashrihi" data-term="dakheli1" data-year="1400"><td>۱۴۰۰ - داخلی ۱ (نسخه ۴)</td><td><span class="type-badge dakheli1">داخلی ۱</span></td><td><span class="type-badge tashrihi">تشریحی</span></td><td><a href="https://uploadkon.ir/uploads/361728_261400-3.pdf" target="_blank" class="download-btn">دانلود PDF</a></td></tr>
+              <tr data-type="tashrihi" data-term="dakheli1" data-year="1400"><td>۱۴۰۰ - داخلی ۱ (نسخه ۵)</td><td><span class="type-badge dakheli1">داخلی ۱</span></td><td><span class="type-badge tashrihi">تشریحی</span></td><td><a href="https://uploadkon.ir/uploads/04cf28_261400-4.pdf" target="_blank" class="download-btn">دانلود PDF</a></td></tr>
+
+              <!-- ۱۴۰۱ -->
+              <tr data-type="tashrihi" data-term="pish" data-year="1401"><td>۱۴۰۱ - پیش آزمون</td><td><span class="type-badge pish">پیش آزمون</span></td><td><span class="type-badge tashrihi">تشریحی</span></td><td><a href="https://uploadkon.ir/uploads/285b28_2601401.pdf" target="_blank" class="download-btn">دانلود PDF</a></td></tr>
+              <tr data-type="tashrihi" data-term="dakheli1" data-year="1401"><td>۱۴۰۱ - داخلی ۱</td><td><span class="type-badge dakheli1">داخلی ۱</span></td><td><span class="type-badge tashrihi">تشریحی</span></td><td><a href="https://uploadkon.ir/uploads/d76c28_261401.pdf" target="_blank" class="download-btn">دانلود PDF</a></td></tr>
+
+              <!-- ۱۴۰۲ -->
+              <tr data-type="tashrihi" data-term="pish" data-year="1402"><td>۱۴۰۲ - پیش آزمون</td><td><span class="type-badge pish">پیش آزمون</span></td><td><span class="type-badge tashrihi">تشریحی</span></td><td><a href="https://uploadkon.ir/uploads/23f828_2601402.pdf" target="_blank" class="download-btn">دانلود PDF</a></td></tr>
+              <tr data-type="tashrihi" data-term="dakheli1" data-year="1402"><td>۱۴۰۲ - داخلی ۱</td><td><span class="type-badge dakheli1">داخلی ۱</span></td><td><span class="type-badge tashrihi">تشریحی</span></td><td><a href="https://uploadkon.ir/uploads/a7c628_261402.pdf" target="_blank" class="download-btn">دانلود PDF</a></td></tr>
+
+              <!-- ۱۴۰۳ -->
+              <tr data-type="tashrihi" data-term="pish" data-year="1403"><td>۱۴۰۳ - پیش آزمون</td><td><span class="type-badge pish">پیش آزمون</span></td><td><span class="type-badge tashrihi">تشریحی</span></td><td><a href="https://uploadkon.ir/uploads/3db031_2601403.pdf" target="_blank" class="download-btn">دانلود PDF</a></td></tr>
+              <tr data-type="tashrihi" data-term="dakheli1" data-year="1403"><td>۱۴۰۳ - داخلی ۱</td><td><span class="type-badge dakheli1">داخلی ۱</span></td><td><span class="type-badge tashrihi">تشریحی</span></td><td><a href="https://uploadkon.ir/uploads/e27f31_261403.pdf" target="_blank" class="download-btn">دانلود PDF</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="empty-state">🔍 آزمونی با این فیلتر پیدا نشد.</div>
+        <div class="info-alert">
+          <b>توجه:</b> در سال ۱۴۰۰ به علت آنلاین بودن آزمون‌ها (کرونا)، ۵ نسخه از آزمون داخلی ۱ طراحی شده بود. آزمون‌های داخلی ۲ به زودی اضافه می‌شوند.
+        </div>
       </div>
 
-      <div class="status-text">🚧 در حال بروزرسانی هستیم و به زودی آزمون‌های سال‌های ۱۴۰۴ تا ۱۴۰۵ قرار خواهد گرفت.</div>
+      <!-- عربی -->
+      <div class="tab-content" id="tab-arabi">
+        <div class="table-responsive">
+          <table>
+            <thead><tr><th>عنوان آزمون</th><th>نوبت</th><th>نوع</th><th>دانلود فایل</th></tr></thead>
+            <tbody>
+              <tr data-type="tashrihi" data-term="dakheli1" data-year="1400"><td>داخلی ۱</td><td><span class="type-badge dakheli1">داخلی ۱</span></td><td><span class="type-badge tashrihi">تشریحی</span></td><td><a href="#" class="download-btn pending">به زودی</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="status-text">⏳ در حال بارگذاری فایل‌ها...</div>
+      </div>
+
+      <!-- هندسه -->
+      <div class="tab-content" id="tab-hendese">
+        <div class="table-responsive">
+          <table>
+            <thead><tr><th>عنوان آزمون</th><th>نوبت</th><th>نوع</th><th>دانلود فایل</th></tr></thead>
+            <tbody>
+              <tr data-type="tashrihi" data-term="dakheli1" data-year="1400"><td>داخلی ۱</td><td><span class="type-badge dakheli1">داخلی ۱</span></td><td><span class="type-badge tashrihi">تشریحی</span></td><td><a href="#" class="download-btn pending">به زودی</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="status-text">⏳ در حال بارگذاری فایل‌ها...</div>
+      </div>
+
+      <!-- فارسی -->
+      <div class="tab-content" id="tab-farsi">
+        <div class="table-responsive">
+          <table>
+            <thead><tr><th>عنوان آزمون</th><th>نوبت</th><th>نوع</th><th>دانلود فایل</th></tr></thead>
+            <tbody>
+              <tr data-type="tashrihi" data-term="dakheli1" data-year="1400"><td>داخلی ۱</td><td><span class="type-badge dakheli1">داخلی ۱</span></td><td><span class="type-badge tashrihi">تشریحی</span></td><td><a href="#" class="download-btn pending">به زودی</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="status-text">⏳ در حال بارگذاری فایل‌ها...</div>
+      </div>
+
+      <!-- فیزیک و شیمی -->
+      <div class="tab-content" id="tab-physchem">
+        <div class="table-responsive">
+          <table>
+            <thead><tr><th>عنوان آزمون</th><th>نوبت</th><th>نوع</th><th>دانلود فایل</th></tr></thead>
+            <tbody>
+              <tr data-type="tashrihi" data-term="dakheli1" data-year="1400"><td>داخلی ۱</td><td><span class="type-badge dakheli1">داخلی ۱</span></td><td><span class="type-badge tashrihi">تشریحی</span></td><td><a href="#" class="download-btn pending">به زودی</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="status-text">⏳ در حال بارگذاری فایل‌ها...</div>
+      </div>
+
+      <!-- حساب -->
+      <div class="tab-content" id="tab-hesab">
+        <div class="table-responsive">
+          <table>
+            <thead><tr><th>عنوان آزمون</th><th>نوبت</th><th>نوع</th><th>دانلود فایل</th></tr></thead>
+            <tbody>
+              <tr data-type="tashrihi" data-term="dakheli1" data-year="1400"><td>داخلی ۱</td><td><span class="type-badge dakheli1">داخلی ۱</span></td><td><span class="type-badge tashrihi">تشریحی</span></td><td><a href="#" class="download-btn pending">به زودی</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="status-text">⏳ در حال بارگذاری فایل‌ها...</div>
+      </div>
+
     </div>
 
-    <div class="section-box">
-      <h2>سایر دروس (حسابان، هندسه، فیزیک، شیمی، عربی و...)</h2>
-      <div class="status-text">⏳ در حال بروزرسانی و بارگذاری هستیم...</div>
-    </div>
-
+    <!-- پشتیبانی -->
     <div class="support-section">
       <p>در صورت بروز هرگونه مشکل، در پیام‌رسان <b>بله</b> به ادمین پیام دهید:</p>
       <a href="https://ble.ir/Aryon_admin" target="_blank" class="ble-btn">ارتباط با ادمین در بله</a>
@@ -147,11 +307,7 @@
     <img src="https://uploadkon.ir/uploads/41aa28_267606805455957466882-277768670446898-page001.jpg" alt="بودجه بندی بزرگ">
   </div>
 
-  <script>
-    function openLightbox() { document.getElementById('imageLightbox').classList.add('active'); }
-    function closeLightbox() { document.getElementById('imageLightbox').classList.remove('active'); }
-    document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeLightbox(); });
-  </script>
+  <script src="Azmoon9.js"></script>
 
 </body>
 </html>
